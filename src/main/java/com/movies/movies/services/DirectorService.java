@@ -17,6 +17,10 @@ public class DirectorService {
     @Autowired
     private DirectorRepository directorRepository;
 
+    public DirectorService(DirectorRepository directorRepository) {
+        this.directorRepository = directorRepository;
+    }
+
     // GET all
     public List<Director> getDirectorsList() {
         return this.directorRepository.findAll()
