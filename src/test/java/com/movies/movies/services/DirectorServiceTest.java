@@ -1,6 +1,5 @@
 package com.movies.movies.services;
 
-import com.movies.movies.entities.DirectorEntity;
 import com.movies.movies.entities.DirectorEntityList;
 import com.movies.movies.exceptions.DirectorNotFoundException;
 import com.movies.movies.models.Director;
@@ -66,6 +65,6 @@ public class DirectorServiceTest {
         Exception exception = org.junit.jupiter.api.Assertions.assertThrows(DirectorNotFoundException.class, () -> {
             directorService.getDirector(unknownDirector);
         });
-        Assertions.assertThat(exception.getMessage()).isEqualTo(("Director with ID " + unknownDirector + " does not be found"));
+        Assertions.assertThat(exception.getMessage()).isEqualTo("Director with ID " + unknownDirector + " does not be found");
     }
 }
