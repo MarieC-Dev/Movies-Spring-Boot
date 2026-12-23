@@ -4,7 +4,6 @@ import com.movies.movies.exceptions.DirectorAlreadyExistsException;
 import com.movies.movies.exceptions.DirectorNotFoundException;
 import com.movies.movies.models.Error;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;

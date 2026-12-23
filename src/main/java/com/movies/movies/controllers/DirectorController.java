@@ -77,6 +77,9 @@ public class DirectorController {
         @ApiResponse(responseCode = "200", description = "Director is updated",
                 content = @Content(mediaType = "application/json",
                         schema = @Schema(implementation = Director.class))),
+            @ApiResponse(responseCode = "400", description = "Director name already exists",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Error.class))),
         @ApiResponse(responseCode = "404", description = "Director does not be found",
                 content = @Content(mediaType = "application/json",
                         schema = @Schema(implementation = Error.class)))

@@ -73,12 +73,17 @@ public class DirectorService {
     // PUT update director
     public Director updateDirector(int directorId, DirectorToSave directorToSave) {
         Optional<DirectorEntity> directorEntityOptional = this.directorRepository.findById(directorId);
+        Optional<DirectorEntity> sameEntityOptional = this.directorRepository.findByFirstNameAndLastName(directorToSave.firstName(), directorToSave.lastName());
 
         if(directorEntityOptional.isEmpty()) {
             throw new DirectorNotFoundException(directorId);
         }
 
         DirectorEntity directorEntity = directorEntityOptional.get();
+
+        if(sameEntityOptional.isPresent()) {
+            throw new DirectorAlreadyExistsException(directorToSave.firstName(), directorToSave.lastName());
+        }
 
         directorEntity.setFirstName(directorToSave.firstName());
         directorEntity.setLastName(directorToSave.lastName());
