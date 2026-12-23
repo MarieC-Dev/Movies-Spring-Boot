@@ -17,6 +17,10 @@ public class ActorService {
     @Autowired
     private ActorRepository actorRepository;
 
+    public ActorService(ActorRepository actorRepository) {
+        this.actorRepository = actorRepository;
+    }
+
     // GET all
     public List<Actor> getActorsList() {
         return this.actorRepository.findAll().stream()

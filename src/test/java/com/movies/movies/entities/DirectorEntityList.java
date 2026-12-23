@@ -19,5 +19,5 @@ public class DirectorEntityList {
             "Exemple"
     );
 
-public static List<DirectorEntity> ALL = Arrays.asList(ALICE_BIDON, BRUNO_FACTICE, CHLOE_EXEMPLE);
+    public static List<DirectorEntity> ALL = Arrays.asList(ALICE_BIDON, BRUNO_FACTICE, CHLOE_EXEMPLE);
 }
